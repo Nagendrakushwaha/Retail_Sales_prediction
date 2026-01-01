@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Retail Sales Forecast</title>
+<style>
+body{
+    background:#eef2f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial
+}
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    width:360px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15)
+}
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin:10px 0
+}
+button{
+    background:#ff5722;
+    color:#fff;
+    border:none;
+    cursor:pointer
+}
+#result{font-weight:bold;margin-top:10px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2>🛒 Retail Sales Forecast</h2>
+
+<input id="store" placeholder="Store Name">
+<select id="month">
+<option value="">Select Month</option>
+<script>
+for(let i=1;i<=12;i++)
+document.write(`<option value="${i}">${i}</option>`)
+</script>
+</select>
+
+<input type="number" id="year" value="2025">
+
+<select id="holiday">
+<option value="No">Non-Holiday</option>
+<option value="Yes">Holiday</option>
+</select>
+
+<button onclick="predict()">Predict</button>
+<div id="result"></div>
+</div>
+
+<script>
+function predict(){
+    result.innerText="⏳ Predicting...";
+
+    fetch("/predict",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            store:store.value,
+            month:month.value,
+            year:year.value,
+            holiday:holiday.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        result.style.color="green";
+        result.innerText="📊 Predicted Sales: ₹ "+d.prediction;
+    })
+    .catch(()=>{
+        result.style.color="red";
+        result.innerText="❌ Server Error";
+    })
+}
+</script>
+</body>
+</html>
